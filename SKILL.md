@@ -1,0 +1,40 @@
+---
+name: photo-to-cad
+description: Reconstruct engineered physical parts from photos or scans into dimensioned, editable CAD, STEP assemblies and FDM-ready exports. Use for reference-mat calibration, feature fitting, fit checks and slicer project handoff.
+---
+
+# Photo to CAD
+
+Use English for reusable workflow instructions and default file names. Match the user's language for conversation and follow any language specified for deliverables.
+
+## Intake
+
+- Start with a brief intake when the task is unclear. Ask what the part needs to do or fit, whether photos already exist and what device took or will take them, and what output the user needs. Ask about the printer and slicer only when relevant. Group the missing information into one short exchange and reuse details already given. Continue useful photo inspection while waiting.
+- Prefer original camera files and a flat reference with known spacing. Reuse adequate existing photos and references. For new photos, offer the printable reference mat in [A4](assets/reference-mat-a4.pdf) or [US Letter](assets/reference-mat-letter.pdf). Tell the user to print in landscape at Actual Size or 100%, turn off Fit to Page, measure both 100 mm bars between the tick centers, and lay the mat flat on a level table if comparing device tilt. An iPhone can share original files via AirDrop with **All Photos Data** when available.
+- For a new set, give a short capture prompt. Use the same lens and zoom, soft light and a sharp object. Keep the scale landmarks fully visible in measurement shots. Capture the unobstructed front, back, sides, top and underside as useful, then one or two obliques or close-ups for steps, recesses and joints. Assign views in Codex from the images. Ask for orientation labels only where ambiguity affects the model.
+- Inspect only the specified files or drop folder. Keep originals read-only and write derived images separately. Use `scripts/inspect_captures.py` for local hashes, a compact numbered contact sheet and a selective EXIF manifest. Inspect the full-resolution crops of features chosen for measurement. Use a new revision folder for geometry or export changes if the project has no stronger convention.
+- At the first review of uploaded photos, ask one focused question if it is unclear which areas must fit, move, contact another part or match the original closely. Reference the most helpful photo or crop and name likely critical areas. Invite the user to mark them with Annotate if available or describe them in text, including what they mate with if relevant. Reuse priorities already given and continue independent analysis while waiting.
+- Route planar registration, camera calibration, feature fitting and dense capture decisions through [references/accuracy.md](references/accuracy.md).
+
+## Geometry
+
+1. Record decision-driving dimensions with units, datum, source and status. Use direct physical measurements as constraints when their endpoints are clear. Track photo fits, unknowns and design allowances separately.
+2. Register the reference in each calibrated view. Treat a mat homography as a measurement of the mat plane. Use calibrated camera projection, matched feature points, same-height scale or a physical measurement for features off that plane. Cross-check unfamiliar device angles against the mat pose before using them. Use 0° for a phone parallel to the mat and follow [the angle check](references/accuracy.md#check-device-angles-against-the-mat).
+3. Reconstruct the design using datums, axes and appropriately constrained lines, arcs, circles, tapers, blends and transitions. Use revolutions for rotational geometry, and sections or lofts for spatially changing profiles. Fit visible steps, recess rims, shoulders and mating features as their own curves in more than one view. Make depth and thickness editable when the views leave them uncertain. Prefer a small number of meaningful parameters.
+4. Reproject both the exterior and the local features into the original views. Report landmark errors and overall silhouette fit separately. Reserve an informative view or physical dimension for independent checking when sufficient data exists. Attribute failures to the specific evidence and distinguish geometric validation from a physical fit test.
+5. Before final STL export, prioritize uncertain dimensions that affect the areas identified at intake, especially mating faces, locating features and clearances. Treat marked areas as guidance for where to measure. Ask for the few missing values that materially affect fidelity, fit or printability as soon as you spot the gap. Use the relevant photo or section to mark the datum and endpoints. State the direction, units and suggested measuring tool. Reuse measurements already supplied. Continue fitting or drafting while waiting, and finalize the STL when those gaps are resolved. Export an explicitly provisional STL if the user chooses to proceed with the stated estimates.
+
+## Optional design and print choices
+
+- Default to the evidenced shape. For FDM, check orientation and accessible slicer supports first. Treat requests for easier printing or less support as print constraints. When changing the geometry could meet them, ask first. Describe the exact change and offer it as a separate revision alongside the option to print the faithful model with slicer supports.
+- When the user wants removable supports and an unchanged model, offer the separate [Support Fins](https://github.com/gittrahan/support-fins) workflow alongside slicer supports. If chosen, hand off the validated STL via the available external integration. See [the support handoff](references/print-and-assembly.md#removable-support-fins).
+- Offer hollowing, a new removable lid or a new closure as optional design changes when relevant. Carry out geometry changes only when the user chooses them or already requested them. Reproduce evidenced original features and components within the requested scope.
+- For printer-specific advice or a slicer project, establish the printer manufacturer and model, the intended slicer, and the relevant profile details. Reuse any of these already supplied and ask only for details that affect the output. Offer a project for the confirmed slicer when useful. A printer-independent STL can be delivered once ready.
+
+## Delivery
+
+- Deliver the requested format and editable source or parameters where useful. Use a validated B-Rep for STEP. For a multi-piece request, export a STEP assembly with named components and verify count, hierarchy and overlap by reimport. Keep any measured features when designing a new joint. Check nominal seating, opening and any intended interference on the motion path.
+- When exact fit or reliable motion matters, offer a small gauge, mating fixture or sample of the critical interface to print before the full part. Keep this check optional. Base a custom gauge on independently verified dimensions and state what it checks, such as seating depth, free play or travel. When both parts are available, compare the original and reproduction with the same mating part or fixture and seating references. Use direct measurements to quantify any differences.
+- For FDM, check first-layer contact, local overhangs, unsupported islands, bridge spans, relief at the first layer and the accessibility of any supports. Export individual oriented solid meshes in mm. Read [references/print-and-assembly.md](references/print-and-assembly.md) for support tradeoffs and slicer handoff.
+- Prefer files, CLI and local APIs. `scripts/pack_print_3mf.py` makes a headless 3MF from validated binary STLs. It supports an optional compatible Creality Print project as a preset template. Run a local slicer CLI when it actually produces a slice and validate the output. Computer Use is a fallback when a specific outcome genuinely needs it and the user wants it. Keep photos and models local by default.
+- Be precise about what was inspected, reimported, sliced or physically tested. Link the deliverables and identify the remaining uncertainties that materially affect the intended use.
