@@ -19,6 +19,6 @@ Invoke `$photo-to-cad` and describe what the part needs to do and what it needs 
 
 ## Workflow
 
-When the skill needs a physical measurement, it sends a marked-up photo showing where to measure and suggests a tool. After the first model, it points out any uncertain features and describes the specific photos or measurements that would improve a revision. If precise fit or movement matters, it can propose a gauge or a small interface sample before the full print. Slicer projects and geometry changes for easier printing are optional.
+When the skill needs a physical measurement, it sends a marked-up photo showing where to measure and suggests a tool. It traces features such as handles and openings across several angles, then compares the exported model with the same photo traces. After the first model, it points out uncertain features and describes the specific photos or measurements that would improve a revision. If precise fit or movement matters, it can propose a gauge or a small interface sample before the full print. Slicer projects and geometry changes for easier printing are optional.
 
 The scripts run locally with Python 3.11 or later. Pillow enables contact sheets, ExifTool can read selected metadata, and CAD or slicing requires an appropriate local tool. See [measurement and calibration](references/accuracy.md) and [assembly and printing](references/print-and-assembly.md).
