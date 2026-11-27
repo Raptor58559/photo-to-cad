@@ -8,7 +8,7 @@ A Codex skill for reconstructing engineered parts from photos or scans. It guide
 git clone https://github.com/Raptor58559/photo-to-cad.git ~/.codex/skills/photo-to-cad
 ```
 
-Invoke `$photo-to-cad` and describe what the part needs to do, what it needs to fit, and what output you want. Share your existing original photos if you have them. The skill can use photos from different devices and checks available tilt readings against the reference mat.
+Invoke `$photo-to-cad` and describe what the part needs to do and what it needs to fit. Tell the skill whether you want STEP for CAD, STL for slicing, or both. Share your existing original photos if you have them. The skill can use photos from different devices and checks available tilt readings against the reference mat.
 
 ## Print the reference mat
 
@@ -19,6 +19,6 @@ Invoke `$photo-to-cad` and describe what the part needs to do, what it needs to 
 
 ## Workflow
 
-The skill asks about critical surfaces and missing measurements before a final STL. If precise fit or movement matters, it can propose a gauge or a small interface sample before the full print. Slicer projects and geometry changes for easier printing are optional.
+When the skill needs a physical measurement, it sends a marked-up photo showing where to measure and suggests a tool. After the first model, it points out any uncertain features and describes the specific photos or measurements that would improve a revision. If precise fit or movement matters, it can propose a gauge or a small interface sample before the full print. Slicer projects and geometry changes for easier printing are optional.
 
 The scripts run locally with Python 3.11 or later. Pillow enables contact sheets, ExifTool can read selected metadata, and CAD or slicing requires an appropriate local tool. See [measurement and calibration](references/accuracy.md) and [assembly and printing](references/print-and-assembly.md).

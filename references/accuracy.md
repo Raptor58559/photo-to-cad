@@ -46,6 +46,19 @@ Observed in the Play-Doh test:
 - Photos yielded a plausible exterior, yet the guessed 1.9 mm lid recess became 7.0 mm after direct measurement. The 4.4 mm ring, 7.0 mm lid height and 6.8 mm offset from the lid underside to the step became constraints with explicit datums.
 - The same appearance fit can support a display model, while moving parts require separate cavity, taper, clearance and assembly checks. The appearance benchmark and the fit check answer different questions.
 
+## Mark physical measurements on the photos
+
+Attach the annotated photo in the same message as the request. Work on a copy or place a drawing overlay on the original photo. Crop close enough to read the labels while keeping the reference surfaces visible. Use distinct colors or callouts when arrows would cross. Mark the actual contacts of the tool. A diameter crosses the center between opposite edges. A depth starts at a reference plane and runs perpendicular to it. A compact section sketch can show a recessed reference or endpoint that the camera cannot see.
+
+For a cup, mark A across the two outer rim edges in the overhead photo and specify the outside jaws of a caliper. For B, mark the center of the floor in the overhead view. In a side section, draw the perpendicular from the underside of a straightedge resting on the rim to the center of the inside floor. Ask for A and B in millimeters using the same labels as the graphic.
+
+## Suggest targeted photos for a revision
+
+Use the comparison against the original images to decide what to request alongside the first model. For each significant gap, describe the visible feature, what limits the current fit, and how to frame a better shot. Keep the request to views or measurements that can improve the next revision. Use a numbered photo or marked crop to locate a feature when helpful.
+
+- If the handle opening in a cup is foreshortened or partly hidden by the body, request a close-up perpendicular to the plane of the handle loop. Keep the entire opening and both joins sharp and visible. Add a top-down close-up if the width of the handle strap remains uncertain. Keep the scale reference visible and in the feature plane when taking dimensions from the close-up.
+- If a recess rim is visible but the floor is lost in shadow or nearly edge-on, request a low oblique close-up with diffuse light showing the rim, wall and floor together. Ask for depth from the standing surface with a depth rod if depth remains ambiguous from the available views.
+
 ## GitHub findings and tool selection
 
 - The official Awesome GitHub Copilot index points to **freecad-scripts**. Its reusable pattern is typed parametric properties, recompute and checks on the resulting shape. Use those ideas when FreeCAD is already part of the project. The searched skills index returned no photogrammetry or OpenSCAD entry. The skill’s image registration and measurement path is independent of FreeCAD. [Awesome GitHub Copilot skills index](https://github.com/github/awesome-copilot/blob/main/docs/README.skills.md) · [freecad-scripts parametric reference](https://github.com/github/awesome-copilot/blob/main/skills/freecad-scripts/references/parametric-objects.md)
